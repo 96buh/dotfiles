@@ -97,6 +97,9 @@ function codex() {
     -c 'tui.notification_condition="always"' \
     "$@"
 }
+if [[ "$TERM_PROGRAM" == "ghostty" ]] || [[ -n "$GHOSTTY_RESOURCES_DIR" ]]; then
+    export TERM=xterm-ghostty
+fi
 
 # Shell integrations
 command -v fzf >/dev/null 2>&1 && eval "$(fzf --zsh)"
@@ -107,17 +110,15 @@ zinit light Aloxaf/fzf-tab
 zinit light zsh-users/zsh-autosuggestions
 bindkey -M viins '^e' autosuggest-accept
 
-# Ghostty's Command-p sequence is normalized by tmux; accept both forms.
+# Ghostty sends Command-p as ESC Ctrl-P, which tmux and Herdr pass through.
 function pdf-opener-widget() {
   zle -I
   command pdf-opener
   zle reset-prompt
 }
 zle -N pdf-opener-widget
-bindkey -M viins '^[[34~' pdf-opener-widget
-bindkey -M vicmd '^[[34~' pdf-opener-widget
-bindkey -M viins '^[[21;2~' pdf-opener-widget
-bindkey -M vicmd '^[[21;2~' pdf-opener-widget
+bindkey -M viins '^[^P' pdf-opener-widget
+bindkey -M vicmd '^[^P' pdf-opener-widget
 
 function y() {
 	local tmp="$(mktemp -t "yazi-cwd.XXXXXX")" cwd

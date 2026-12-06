@@ -2,8 +2,8 @@ font-size = 20
 macos-option-as-alt = true
 # Prepare remote terminfo and terminal environment when connecting via SSH.
 shell-integration-features = ssh-env,ssh-terminfo
-# Command-P opens the PDF picker in zsh and tmux.
-keybind = super+p=text:\x1b[34~
+# Command-P opens the PDF picker in zsh, tmux and Herdr.
+keybind = super+p=text:\x1b\x10
 theme = dark:Gruvbox Dark,light:Github Light Default
 window-padding-x = 10
 window-padding-y = 5
