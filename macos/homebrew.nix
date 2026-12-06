@@ -27,6 +27,8 @@
       "leaf-markdown-viewer"
       "herdr"
       "pi-coding-agent"
+      "aria2"
+      "rclone"
     ];
     # GUI Apps
     casks = [
@@ -51,7 +53,11 @@
       "figma"
       "inkscape"
       "iina"
-      "opensuperwhisper"
+      "token-monitor"
+      "handy"
+      "claude-code"
+      "antigravity"
+      "antigravity-cli"
     ];
     onActivation = {
       autoUpdate = false;

@@ -24,5 +24,4 @@ with pkgs; [
   ruby
   yt-dlp
   pandoc
-  man
 ]
