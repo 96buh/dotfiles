@@ -31,7 +31,7 @@
     || lib.hasInfix ".before-" name;
 
   # Walk real directories only. Source symlinks remain individual home entries,
-  # so shared AGENTS.md and skill links work without owning agent state folders.
+  # so shared instruction and skill links work without owning agent state folders.
   entries = root: relative: let
     directory = root + (lib.optionalString (relative != "") "/${relative}");
     children = builtins.readDir directory;
@@ -41,7 +41,13 @@
       private = builtins.elem target [
         ".codex/config.toml" ".codex/history.jsonl" ".codex/sessions" ".codex/backups"
         ".pi/agent/settings.json" ".pi/agent/sessions"
-      ];
+        ".claude.json" ".claude/skills/synced" ".claude/skills/.trash"
+      ] || (
+        lib.hasPrefix ".claude/" target
+        && target != ".claude/CLAUDE.md"
+        && target != ".claude/skills"
+        && !(lib.hasPrefix ".claude/skills/" target)
+      );
     in
       if private || excluded name then []
       else if children.${name} == "directory" then entries root target

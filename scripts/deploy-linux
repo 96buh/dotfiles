@@ -19,9 +19,12 @@ apply_settings() {
   uv run --no-project --script "$repo_dir/scripts/apply-agent-settings.py" \
     --source "$repo_dir/dotfiles/settings/pi.json" \
     --target "${PI_CODING_AGENT_DIR:-$HOME/.pi/agent}/settings.json" "$@"
+  uv run --no-project --script "$repo_dir/scripts/apply-agent-settings.py" \
+    --source "$repo_dir/dotfiles/settings/claude.json" \
+    --target "${CLAUDE_CONFIG_DIR:-$HOME/.claude}/settings.json" "$@"
 }
 
-# Validate both configs and prepare dependencies before changing home links.
+# Validate all configs and prepare dependencies before changing home links.
 apply_settings --check
 stow "${stow_args[@]}" common linux
 if [[ $# == 0 ]]; then

@@ -10,6 +10,10 @@
 # Full package-relative paths for writable agent state.
 ^/\.codex/(config\.toml|history\.jsonl|sessions|backups)(/.*)?$
 ^/\.pi/agent/(settings\.json|sessions)(/.*)?$
+# Only Claude instructions and authored skills are deployable home files.
+^/\.claude\.json$
+^/\.claude/(?!CLAUDE\.md$|skills(/|$)).*$
+^/\.claude/skills/(synced|\.trash)(/.*)?$
 .*\.(swp|swo|bak)$
 .*~$
 .*\.before-.*

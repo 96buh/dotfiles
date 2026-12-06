@@ -42,7 +42,12 @@
       ${../scripts/apply-agent-settings.py} \
       --source ${../dotfiles/settings/pi.json} \
       --target ${lib.escapeShellArg "${settings.homeDirectory}/.pi/agent/settings.json"}
+    run ${(pkgs.python3.withPackages (ps: [ps.tomlkit]))}/bin/python3 \
+      ${../scripts/apply-agent-settings.py} \
+      --source ${../dotfiles/settings/claude.json} \
+      --target ${lib.escapeShellArg "${settings.homeDirectory}/.claude/settings.json"}
   '';
   # Let home Manager install and manage itself.
   programs.home-manager.enable = true;
+  programs.man.enable = false;
 }

@@ -46,3 +46,10 @@ config.local.*
 /dotfiles/common/.pi/agent/settings.json
 /dotfiles/common/.pi/agent/auth.json
 /dotfiles/common/.pi/agent/sessions/
+# Only Claude instructions and authored skills belong in the source tree.
+/dotfiles/common/.claude.json
+/dotfiles/common/.claude/*
+!/dotfiles/common/.claude/CLAUDE.md
+!/dotfiles/common/.claude/skills/
+/dotfiles/common/.claude/skills/synced/
+/dotfiles/common/.claude/skills/.trash/
