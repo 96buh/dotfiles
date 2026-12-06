@@ -41,6 +41,7 @@
       private = builtins.elem target [
         ".codex/config.toml" ".codex/history.jsonl" ".codex/sessions" ".codex/backups"
         ".pi/agent/settings.json" ".pi/agent/sessions"
+        ".config/karabiner/karabiner.json"
         ".claude.json" ".claude/skills/synced" ".claude/skills/.trash"
       ] || (
         lib.hasPrefix ".claude/" target

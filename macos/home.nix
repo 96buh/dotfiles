@@ -32,6 +32,17 @@
   ];
 
   home.stateVersion = "24.11";
+  # Karabiner must own a writable regular file; seed it once from the repo.
+  home.activation.karabinerConfig = lib.hm.dag.entryAfter ["writeBoundary"] ''
+    target=${lib.escapeShellArg "${settings.homeDirectory}/.config/karabiner/karabiner.json"}
+    if [ -L "$target" ] || [ ! -e "$target" ]; then
+      run mkdir -p "$(dirname "$target")"
+      run rm -f "$target"
+      run cp ${../dotfiles/macos/.config/karabiner/karabiner.json} "$target"
+      run chmod 600 "$target"
+    fi
+  '';
+
   # Agent settings remain writable; merge only our explicit preferences.
   home.activation.agentSettings = lib.hm.dag.entryAfter ["writeBoundary"] ''
     run ${(pkgs.python3.withPackages (ps: [ps.tomlkit]))}/bin/python3 \
