@@ -8,8 +8,8 @@ if [[ -x /opt/homebrew/bin/brew ]]; then
     eval "$(/opt/homebrew/bin/brew shellenv)"
   fi
   # Homebrew LLVM is keg-only, so expose its tools explicitly.
-  if [[ -d "$HOMEBREW_PREFIX/opt/llvm@17/bin" ]]; then
-    export PATH="$HOMEBREW_PREFIX/opt/llvm@17/bin:$PATH"
+  if [[ -d "$HOMEBREW_PREFIX/opt/llvm/bin" ]]; then
+    export PATH="$HOMEBREW_PREFIX/opt/llvm/bin:$PATH"
   fi
 fi
 

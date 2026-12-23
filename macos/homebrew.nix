@@ -17,7 +17,7 @@
       "cairo"
       "pkgconf"
       "deno"
-      "llvm@17"
+      "llvm@23"
       "gdown"
       "unar"
       "tlrc"
@@ -53,11 +53,12 @@
       "figma"
       "inkscape"
       "iina"
-      "token-monitor"
       "handy"
       "claude-code"
       "antigravity"
       "antigravity-cli"
+      "token-monitor"
+      "stats"
     ];
     onActivation = {
       autoUpdate = false;
