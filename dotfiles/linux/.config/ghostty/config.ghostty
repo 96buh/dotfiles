@@ -1,0 +1,10 @@
+font-size = 12
+# Prepare remote terminfo and terminal environment when connecting via SSH.
+shell-integration-features = ssh-env,ssh-terminfo
+theme = dark:Gruvbox Dark,light:GitHub Light Default
+window-padding-x = 10
+window-padding-y = 5
+font-family = "JetBrainsMono Nerd Font"
+font-family = "Sarasa Term TC"
+notify-on-command-finish = unfocused
+notify-on-command-finish-after = 10s

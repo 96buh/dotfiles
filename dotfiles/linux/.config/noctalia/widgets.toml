@@ -1,0 +1,13 @@
+[widget.clock]
+format = " {:%a %b%e %l:%M %p}"
+vertical_format = "{:%H\n%M}"
+tooltip_format = "{:%A, %B %d, %Y}"
+
+[widget.clock-12h]
+type   = "clock"
+format = "{:%-I:%M %p}"
+
+[widget.clock-seconds]
+type   = "clock"
+format = "{:%H:%M:%S}"
+vertical_format = "{:%H\n%M\n%S}"

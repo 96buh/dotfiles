@@ -158,4 +158,8 @@ if [[ -f "$HOME/.config/zsh/local.zsh" ]]; then
   source "$HOME/.config/zsh/local.zsh"
 fi
 
+if [[ "$HERDR_ENV" == "1" && "$TERM" == "xterm-256color" ]]; then
+    export TERM=xterm-ghostty
+fi
+
 zinit light zsh-users/zsh-syntax-highlighting
