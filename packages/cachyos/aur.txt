@@ -1,2 +1,4 @@
-# Optional prompt only; install it yourself with your preferred AUR helper.
-oh-my-posh-bin
+# Optional AUR packages; install with your preferred AUR helper.
+oh-my-posh
+herdr-bin
+pi-coding-agent-bin

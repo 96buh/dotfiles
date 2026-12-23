@@ -1,11 +1,14 @@
-# Arch/CachyOS tools used by these dotfiles and the LaTeX workflow.
+# Arch/CachyOS packages used by these dotfiles, Linux desktop, and LaTeX workflow.
 # Install with pacman; this repository does not run a package installer.
+
+# Core CLI & shell
 git
 openssh
 stow
 zsh
 tmux
 neovim
+btop
 python
 gcc
 make
@@ -22,12 +25,34 @@ eza
 bat
 zoxide
 yazi
+wl-clipboard
+
+# Linux desktop (Hyprland + Noctalia + Ghostty + Fcitx5)
+hyprland
+uwsm
+hyprpicker
+noctalia
+swash
+ghostty
+zen-browser-bin
+fcitx5
+fcitx5-chewing
+fcitx5-chinese-addons
+fcitx5-configtool
+fcitx5-gtk
+fcitx5-qt
+
+# LaTeX & PDF workflow
 texlive-meta
 biber
 python-pygments
 zathura
 zathura-pdf-mupdf
+
+# Fonts
 fontconfig
 ttf-jetbrains-mono
 ttf-jetbrains-mono-nerd
+noto-fonts
 noto-fonts-cjk
+noto-fonts-emoji
