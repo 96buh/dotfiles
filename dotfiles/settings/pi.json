@@ -5,6 +5,8 @@
     "npm:@laboon85/pi-arxiv",
     "npm:pi-observational-memory",
     "npm:pi-web-access",
-    "npm:pi-subagents"
+    "npm:pi-subagents",
+    "npm:pi-background-tasks",
+    "pi-md-render"
   ]
 }
